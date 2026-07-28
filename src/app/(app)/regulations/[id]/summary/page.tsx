@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useRef } from "react";
+import { use } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -24,18 +24,10 @@ interface SummaryPageProps {
 
 export default function SummaryPage({ params }: SummaryPageProps) {
   const { id } = use(params);
-  const { mutate, data, isPending, error } = useAgentSummarize(id);
-  const hasFired = useRef(false);
-
-  useEffect(() => {
-    if (!hasFired.current) {
-      hasFired.current = true;
-      mutate();
-    }
-  }, [mutate]);
+  const { data, isLoading, error } = useAgentSummarize(id);
 
   // --- Loading State ---
-  if (isPending) {
+  if (isLoading) {
     return <SummarySkeleton id={id} />;
   }
 
@@ -89,7 +81,7 @@ export default function SummaryPage({ params }: SummaryPageProps) {
               ? error.detail
               : "An unexpected error occurred."
           }
-          onRetry={() => mutate()}
+          onRetry={() => { window.location.reload(); }}
           backLink={{ label: "Back to Document", href: `/regulations/${id}` }}
         />
       </div>

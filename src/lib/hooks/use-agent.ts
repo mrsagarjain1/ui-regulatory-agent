@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { agentQuery, agentSummarize, agentCompare } from "@/lib/api-client";
 import type { AgentQueryRequest, CompareRequest } from "@/lib/api-types";
 
@@ -10,8 +10,11 @@ export function useAgentQuery() {
 }
 
 export function useAgentSummarize(documentId: string) {
-  return useMutation({
-    mutationFn: () => agentSummarize(documentId),
+  return useQuery({
+    queryKey: ["agent", "summarize", documentId],
+    queryFn: () => agentSummarize(documentId),
+    staleTime: Infinity,
+    retry: false,
     meta: { skipGlobalErrorHandler: true },
   });
 }
