@@ -94,13 +94,13 @@ export default function LandingPage() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="text-sm font-medium tracking-widest uppercase text-primary mb-4">
-            Compliance Intelligence
-          </p>
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Navigate regulations with
-            <span className="block text-primary mt-1">AI-powered clarity</span>
+            Compliance Intelligence
           </h1>
+          <p className="mt-4 text-xl text-muted-foreground sm:text-2xl lg:text-3xl font-medium">
+            Navigate regulations with
+            <span className="text-primary"> AI-powered clarity</span>
+          </p>
           <p className="mt-6 text-base text-muted-foreground sm:text-lg max-w-xl mx-auto">
             Ask questions, compare documents, and surface compliance requirements, all backed by official evidence.
           </p>
