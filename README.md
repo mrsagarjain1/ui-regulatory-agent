@@ -1,6 +1,8 @@
-# Compliance Intelligence
+# Compliance Intelligence — Frontend
 
 AI-powered compliance intelligence platform. Search, analyze, and navigate regulations with conversational AI backed by official evidence.
+
+> **Backend API**: This is the frontend UI. It requires the [regulatory-agent](https://github.com/mrsagarjain1/regulatory-agent) backend running to function.
 
 ## Features
 
@@ -115,6 +117,32 @@ src/
 | GET | `/api/v1/scraper/history` | Job history |
 | POST | `/api/v1/scraper/reprocess-failed` | Reprocess failed docs |
 | GET | `/health` | Backend health check |
+
+## Related Repositories
+
+| Repository | Description |
+|-----------|-------------|
+| [regulatory-agent](https://github.com/mrsagarjain1/regulatory-agent) | FastAPI backend — scraper, AI agent, vector search, PDF processing |
+| [ui-regulatory-agent](https://github.com/mrsagarjain1/ui-regulatory-agent) | This repo — Next.js frontend |
+
+## Running the Full Stack
+
+```bash
+# Terminal 1 — Backend
+cd regulatory-agent
+cp .env.example .env   # configure MongoDB URI + DeepSeek key
+uv sync
+uv run playwright install chromium
+uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# Terminal 2 — Frontend
+cd ui-regulatory-agent
+npm install
+echo "NEXT_PUBLIC_API_BASE_URL=http://localhost:8000" > .env
+npm run dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
 
 ## License
 
