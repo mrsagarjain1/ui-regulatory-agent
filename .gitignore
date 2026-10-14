@@ -41,3 +41,8 @@ next-env.d.ts
 
 # OS
 Thumbs.db
+
+# OpenNext / Cloudflare
+/.open-next/
+.wrangler/
+cloudflare-env.d.ts
