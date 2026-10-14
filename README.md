@@ -12,7 +12,7 @@ AI-powered compliance intelligence platform. Search, analyze, and navigate regul
 - **Compare Regulations** - Side-by-side comparison of two regulations showing differences and common provisions
 - **Scraper Administration** - Trigger scraping jobs, monitor progress, and reprocess failed documents
 - **PDF Viewer** - Embedded PDF viewing with page navigation
-- **Dark/Light Mode** - Full theme support with smooth transitions
+- **Dark/Light Mode** - Full theme support with smooth transitions.
 - **Command Palette** - Quick navigation with Ctrl+K / Cmd+K
 
 ## Tech Stack
